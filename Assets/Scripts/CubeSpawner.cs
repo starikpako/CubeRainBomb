@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class CubeSpawner : MonoBehaviour
+public class CubeSpawner : MonoBehaviour, IStatsProvider
 {
     private const float CenterDivider = 2f;
 
@@ -11,6 +11,12 @@ public class CubeSpawner : MonoBehaviour
     [SerializeField] private float _spawnHeight = 15f;
     [SerializeField] private float _areaWidth = 10f;
     [SerializeField] private float _areaLength = 10f;
+
+    public event Action Changed;
+
+    public int TotalSpawned => _pool.TotalSpawned;
+    public int TotalCreated => _pool.TotalCreated;
+    public int ActiveCount => _pool.ActiveCount;
 
     public event Action<Vector3> Deactivated;
     public CubePool Pool => _pool;
@@ -46,6 +52,8 @@ public class CubeSpawner : MonoBehaviour
 
         cube.Expired += OnExpired;
         cube.gameObject.SetActive(true);
+
+        Changed?.Invoke();
     }
 
     private void OnExpired(Cube cube)
@@ -55,5 +63,7 @@ public class CubeSpawner : MonoBehaviour
 
         _pool.ReturnObject(cube);
         Deactivated?.Invoke(deathPosition);
+
+        Changed?.Invoke();
     }
 }

@@ -1,14 +1,18 @@
 using System;
-using System.Collections;
 using UnityEngine;
 
-public class BombSpawner : MonoBehaviour
+public class BombSpawner : MonoBehaviour, IStatsProvider
 {
     [SerializeField] private CubeSpawner _Spawner;
     [SerializeField] private BombPool _pool;
 
+    public event Action Changed;
+
+    public int TotalSpawned => _pool.TotalSpawned;
+    public int TotalCreated => _pool.TotalCreated;
+    public int ActiveCount => _pool.ActiveCount;
+
     public event Action Deactivated;
-    public BombPool Pool => _pool;
 
     private void OnEnable()
     {
@@ -33,6 +37,8 @@ public class BombSpawner : MonoBehaviour
 
         bomb.Expired += OnExpired;
         bomb.gameObject.SetActive(true);
+
+        Changed?.Invoke();
     }
 
     private void OnExpired(Bomb bomb)
@@ -40,5 +46,7 @@ public class BombSpawner : MonoBehaviour
         bomb.Expired -= OnExpired;
         _pool.ReturnObject(bomb);
         Deactivated?.Invoke();
+
+        Changed?.Invoke();
     }
 }

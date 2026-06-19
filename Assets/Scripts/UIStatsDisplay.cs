@@ -1,22 +1,20 @@
 using UnityEngine;
 using TMPro;
 
-public class UIStatsDisplay : MonoBehaviour
+public abstract class UIStatsDisplay<T> : MonoBehaviour where T : MonoBehaviour, IStatsProvider
 {
-    [SerializeField] private CubeSpawner _cubeSpawner;
-    [SerializeField] private BombSpawner _bombSpawner;
+    [SerializeField] private T _provider;
     [SerializeField] private TextMeshProUGUI _statsText;
+    [SerializeField] private string _titleName;
 
     private void OnEnable()
     {
-        _cubeSpawner.Deactivated += UpdateDisplay;
-        _bombSpawner.Deactivated += UpdateDisplay;
+        if (_provider != null) _provider.Changed += UpdateDisplay;
     }
 
     private void OnDisable()
     {
-        _cubeSpawner.Deactivated -= UpdateDisplay;
-        _bombSpawner.Deactivated -= UpdateDisplay;
+        if (_provider != null) _provider.Changed -= UpdateDisplay;
     }
 
     private void Start()
@@ -24,28 +22,16 @@ public class UIStatsDisplay : MonoBehaviour
         UpdateDisplay();
     }
 
-    private void UpdateDisplay(Vector3 position)
-    {
-        UpdateDisplay();
-    }
-
     private void UpdateDisplay()
     {
-        if (_statsText == null || _cubeSpawner == null || _bombSpawner == null)
+        if (_statsText == null || _provider == null)
         {
             return;
         }
 
-        var cubePool = _cubeSpawner.Pool;
-        var bombPool = _bombSpawner.Pool;
-
-        _statsText.text = $"CUBES STATS:\n" +
-                          $"Total Spawned: {cubePool.TotalSpawned}\n" +
-                          $"Total Instantiated: {cubePool.TotalCreated}\n" +
-                          $"Active on Scene: {cubePool.ActiveCount}\n\n" +
-                          $"BOMBS STATS:\n" +
-                          $"Total Spawned: {bombPool.TotalSpawned}\n" +
-                          $"Total Instantiated: {bombPool.TotalCreated}\n" +
-                          $"Active on Scene: {bombPool.ActiveCount}";
+        _statsText.text = $"{_titleName} STATS:\n" +
+                          $"Total Spawned: {_provider.TotalSpawned}\n" +
+                          $"Total Instantiated: {_provider.TotalCreated}\n" +
+                          $"Active on Scene: {_provider.ActiveCount}";
     }
 }
