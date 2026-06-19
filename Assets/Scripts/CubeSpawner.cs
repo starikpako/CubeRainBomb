@@ -12,7 +12,7 @@ public class CubeSpawner : MonoBehaviour
     [SerializeField] private float _areaWidth = 10f;
     [SerializeField] private float _areaLength = 10f;
 
-    public event Action<Vector3> CubeDeactivated;
+    public event Action<Vector3> Deactivated;
     public CubePool Pool => _pool;
 
     private void Start()
@@ -44,16 +44,16 @@ public class CubeSpawner : MonoBehaviour
         cube.transform.position = new Vector3(x, _spawnHeight, z);
         cube.transform.rotation = Quaternion.identity;
 
-        cube.Expired += OnCubeExpired;
+        cube.Expired += OnExpired;
         cube.gameObject.SetActive(true);
     }
 
-    private void OnCubeExpired(Cube cube)
+    private void OnExpired(Cube cube)
     {
-        cube.Expired -= OnCubeExpired;
+        cube.Expired -= OnExpired;
         Vector3 deathPosition = cube.transform.position;
 
         _pool.ReturnObject(cube);
-        CubeDeactivated?.Invoke(deathPosition);
+        Deactivated?.Invoke(deathPosition);
     }
 }

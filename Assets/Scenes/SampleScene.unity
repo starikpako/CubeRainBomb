@@ -206,7 +206,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.31, y: 4.21, z: -13.43}
+  m_LocalPosition: {x: 0.31, y: 3.94, z: -16.54}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -335,7 +335,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7a9712a1382282449000771b7a172c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombSpawner
-  _cubeSpawner: {fileID: 386429772}
+  _Spawner: {fileID: 386429772}
   _pool: {fileID: 386429776}
 --- !u!114 &386429776
 MonoBehaviour:
@@ -363,6 +363,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 798d8a695c2076b4280d01794a92b24a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIStatsDisplay
+  _cubeSpawner: {fileID: 386429772}
+  _bombSpawner: {fileID: 386429775}
   _statsText: {fileID: 1801636499}
 --- !u!1 &410087039
 GameObject:
@@ -1049,11 +1051,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 754000022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0, y: 0.5}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 20, y: -20}
+  m_SizeDelta: {x: 300, y: 100}
+  m_Pivot: {x: 0, y: 1}
 --- !u!114 &1801636499
 MonoBehaviour:
   m_ObjectHideFlags: 0
