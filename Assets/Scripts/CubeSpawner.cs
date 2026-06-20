@@ -13,12 +13,11 @@ public class CubeSpawner : MonoBehaviour, IStatsProvider
     [SerializeField] private float _areaLength = 10f;
 
     public event Action Changed;
+    public event Action<Vector3> Deactivated;
 
     public int TotalSpawned => _pool.TotalSpawned;
     public int TotalCreated => _pool.TotalCreated;
     public int ActiveCount => _pool.ActiveCount;
-
-    public event Action<Vector3> Deactivated;
     public CubePool Pool => _pool;
 
     private void Start()
@@ -28,7 +27,7 @@ public class CubeSpawner : MonoBehaviour, IStatsProvider
 
     private IEnumerator SpawnRoutine()
     {
-        var wait = new WaitForSeconds(_spawnInterval);
+        WaitForSeconds wait = new WaitForSeconds(_spawnInterval);
 
         while (enabled)
         {

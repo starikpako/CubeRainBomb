@@ -3,25 +3,25 @@ using UnityEngine;
 
 public class BombSpawner : MonoBehaviour, IStatsProvider
 {
-    [SerializeField] private CubeSpawner _Spawner;
+    [SerializeField] private CubeSpawner _spawner;
     [SerializeField] private BombPool _pool;
 
     public event Action Changed;
+    public event Action Deactivated;
 
     public int TotalSpawned => _pool.TotalSpawned;
     public int TotalCreated => _pool.TotalCreated;
     public int ActiveCount => _pool.ActiveCount;
-
-    public event Action Deactivated;
+    public BombPool Pool => _pool;
 
     private void OnEnable()
     {
-        _Spawner.Deactivated += OnDeactivated;
+        _spawner.Deactivated += OnDeactivated;
     }
 
     private void OnDisable()
     {
-        _Spawner.Deactivated -= OnDeactivated;
+        _spawner.Deactivated -= OnDeactivated;
     }
 
     private void OnDeactivated(Vector3 position)
@@ -32,6 +32,7 @@ public class BombSpawner : MonoBehaviour, IStatsProvider
     private void Spawn(Vector3 position)
     {
         Bomb bomb = _pool.GetObject();
+
         bomb.transform.position = position;
         bomb.transform.rotation = Quaternion.identity;
 

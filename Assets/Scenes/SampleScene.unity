@@ -334,7 +334,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7a9712a1382282449000771b7a172c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombSpawner
-  _Spawner: {fileID: 386429772}
+  _spawner: {fileID: 386429772}
   _pool: {fileID: 386429776}
 --- !u!114 &386429776
 MonoBehaviour:
@@ -527,9 +527,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9ece407e4a590845b1e44674fa2de7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIBombStatsDisplay
-  _provider: {fileID: 386429775}
-  _statsText: {fileID: 436117231}
-  _titleName: 
+  _spawner: {fileID: 386429775}
+  _text: {fileID: 436117231}
+  _title: 
 --- !u!114 &436117231
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1307,9 +1307,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7eced986959670c449c3a3d4c8f21525, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UICubeStatsDisplay
-  _provider: {fileID: 386429772}
-  _statsText: {fileID: 1801636499}
-  _titleName: 
+  _spawner: {fileID: 386429772}
+  _text: {fileID: 1801636499}
+  _title: 
 --- !u!1 &2093515358
 GameObject:
   m_ObjectHideFlags: 0

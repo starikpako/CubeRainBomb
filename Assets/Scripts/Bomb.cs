@@ -62,10 +62,13 @@ public class Bomb : MonoBehaviour
 
         foreach (Collider hit in colliders)
         {
-            Rigidbody rb = hit.attachedRigidbody;
-            if (rb != null)
+         
+            Rigidbody rigidbody = hit.attachedRigidbody;
+
+            if (rigidbody != null)
             {
-                rb.AddExplosionForce(_explosionForce, transform.position, _explosionRadius);
+               
+                rigidbody.AddExplosionForce(_explosionForce, transform.position, _explosionRadius);
             }
         }
     }

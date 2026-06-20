@@ -1,37 +1,38 @@
-using UnityEngine;
 using TMPro;
+using UnityEngine;
 
 public abstract class UIStatsDisplay<T> : MonoBehaviour where T : MonoBehaviour, IStatsProvider
 {
-    [SerializeField] private T _provider;
-    [SerializeField] private TextMeshProUGUI _statsText;
-    [SerializeField] private string _titleName;
+    [SerializeField] private T _spawner;
+    [SerializeField] private TMP_Text _text;
+    [SerializeField] private string _title;
 
     private void OnEnable()
     {
-        if (_provider != null) _provider.Changed += UpdateDisplay;
+        _spawner.Changed += OnChanged;
+        OnChanged();
     }
 
     private void OnDisable()
     {
-        if (_provider != null) _provider.Changed -= UpdateDisplay;
+        _spawner.Changed -= OnChanged;
     }
 
-    private void Start()
+    private void OnChanged()
     {
-        UpdateDisplay();
+        _text.text = $"{_title}\nTotal Spawned: {_spawner.TotalSpawned}\nTotal Instantiated: {_spawner.TotalCreated}\nActive on Scene: {_spawner.ActiveCount}";
     }
 
-    private void UpdateDisplay()
+    private void OnValidate()
     {
-        if (_statsText == null || _provider == null)
+        if (_spawner == null)
         {
-            return;
+            Debug.LogError($"{nameof(_spawner)} is not assigned!", this);
         }
 
-        _statsText.text = $"{_titleName} STATS:\n" +
-                          $"Total Spawned: {_provider.TotalSpawned}\n" +
-                          $"Total Instantiated: {_provider.TotalCreated}\n" +
-                          $"Active on Scene: {_provider.ActiveCount}";
+        if (_text == null)
+        {
+            Debug.LogError($"{nameof(_text)} is not assigned!", this);
+        }
     }
 }
